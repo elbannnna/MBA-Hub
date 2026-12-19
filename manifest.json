@@ -1,6 +1,8 @@
 {
  "name": "MBA Hub",
  "short_name": "MBA Hub",
+ "description": "MBA Hub - Group 1MR, by Mohamed ElBanna",
+ "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -24,6 +26,5 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ],
- "description": "MBA Hub - Group 1MR, by Mohamed ElBanna"
+ ]
 }
