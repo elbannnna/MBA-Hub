@@ -791,7 +791,7 @@ body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-she
    through the Apps Script API, and keeps it on the device so the next open is instant. */
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip = e; });
 (function(){
-  const API = 'https://script.google.com/macros/s/AKfycbxHH3KWruRhX__UoUo7NChuY4tBgOY2dvyzkCyzu3snTApVmn1s7jlsio-0b7s92PG4/exec', CID = '702391521729-g0qe5p27bf3qo8m1a8ic26v235396kcf.apps.googleusercontent.com', CK = 'meAppCode', DB = 'mgrecon-beta', ST = 'b';
+  const API = 'https://script.google.com/macros/s/AKfycbx8f0PT-VEiR5CSIBs-KqXleUpRrPjX1tt2KuV7oK2jWDAV5VgGXqh4PqA2NNOsVDMp/exec', CID = '702391521729-g0qe5p27bf3qo8m1a8ic26v235396kcf.apps.googleusercontent.com', CK = 'meAppCode', DB = 'mgrecon', ST = 'b';
   /* Mo: one language for the hub and all courses: EN / EN+EG / EG. Stored as hubLang; each course follows it. */
   let LG = (() => { try { const h = localStorage.getItem('hubLang'); if (h) return h; const s = JSON.parse(localStorage.getItem('meFinalApp_v1') || '{}'); return s.lang || 'en'; } catch (e) { return 'en'; } })();
   const T = (en, ar) => LG === 'ar' ? ar : en;
@@ -843,9 +843,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
   const run = js => { const g = document.getElementById('ghGate'); const s = document.createElement('script'); s.textContent = js; document.body.appendChild(s); if (g) g.parentNode.removeChild(g); };
   /* Dec 19 (Mo): MBA Hub. After sign-in the person sees their courses; each course is its own bundle in the Drive folder
      (econ = appbundle.js / version.json, others = appbundle-<id>.js / version-<id>.json). Mo chooses who sees which course. */
-  const HK = 'hubCourseBeta';
-  const bName = c => 'beta-' + (c.id === 'econ' ? 'appbundle.js' : 'appbundle-' + c.id + '.js');
-  const vName = c => 'beta-' + (c.id === 'econ' ? 'version.json' : 'version-' + c.id + '.json');
+  const HK = 'hubCourse';
+  const bName = c => c.bundle || (c.id === 'econ' ? 'appbundle.js' : 'appbundle-' + c.id + '.js');
+  const vName = c => c.ver || (c.id === 'econ' ? 'version.json' : 'version-' + c.id + '.json');
   const cKey = c => c.id === 'econ' ? 'app' : 'app:' + c.id;
   const fetchBundle = (code, c) => Promise.all([window.__apiCall('getText', [vName(c), code]), window.__apiCall('getText', [bName(c), code])])
     .then(([v, js]) => { const b = JSON.parse(v).b; iput(cKey(c), {b: b, js: js}); return js; });
@@ -1069,7 +1069,7 @@ const chooser = (code, H) => {
   };
   window.__hubSwitch = () => { try { localStorage.removeItem(HK); sessionStorage.removeItem(HK); } catch (e) {} location.href = location.pathname + '?hub=1'; };
   function start(code) {
-    const fresh = window.__apiCall('hub', [code, 'beta']).then(H => { if (H && H.courses) { iput('hub', H); return H; } throw new Error('nohub'); });
+    const fresh = window.__apiCall('hub', [code]).then(H => { if (H && H.courses) { iput('hub', H); return H; } throw new Error('nohub'); });
     iget('hub').then(H => {
       if (H && H.courses) { pick(code, H); fresh.then(H2 => { if (!window.__hubCourse && JSON.stringify(H2) !== JSON.stringify(H)) pick(code, H2); }).catch(() => {}); return; }  /* show the saved list fast, then redraw if the server's list changed */
       wait(T('Opening your courses…', 'بنفتح موادك…'));
