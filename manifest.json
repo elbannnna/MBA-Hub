@@ -1,6 +1,6 @@
 {
- "name": "MBA Hub beta",
- "short_name": "MBA beta",
+ "name": "MBA Hub",
+ "short_name": "MBA Hub",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
