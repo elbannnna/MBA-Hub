@@ -712,10 +712,64 @@ body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-she
 #resumeBar .rsT b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #resumeBar .rsX{background:none;border:0;color:inherit;opacity:.6;font-size:15px;cursor:pointer;padding:4px}
 @media(max-width:720px){#resumeBar{bottom:calc(84px + env(safe-area-inset-bottom))}#resumeBar .rsT b{max-width:52vw}}
+
+/* Dec 20 (Mo): calmer look. Egyptian lines are quiet text, not boxes; headings carry their Egyptian inline */
+.arp{background:none;border-radius:0;border-right:2px solid rgba(91,140,255,.35);padding:0 10px 0 0;margin:2px 0 10px;color:#b9c8ea}
+body.light .arp{background:none;color:#3a4a73;border-right-color:rgba(60,90,200,.3)}
+:is(h1,h2,h3,h4,h5,summary,.ph,.cfh,.mut,label,th) > .arp,:is(h1,h2,h3,h4,h5) .arp{display:inline!important;border:0;padding:0;margin:0 0 0 10px;font-size:.8em;font-weight:500;opacity:.62;color:inherit}
+.mut > .arp{display:block!important;margin:2px 0 0}
+.fpop h4{margin:18px 0 6px;font-size:15px;letter-spacing:.2px;color:var(--teal,#4fc1c6)}
+.fpop .formula{border-style:solid;border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.fxx{margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.025)}
+.fxm{font-size:14px;line-height:1.6;margin-bottom:8px}
+.fxm b{color:var(--yellow,#f6c453);font-weight:700}
+.fxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}
+.fxr{display:flex;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.5}
+.fxr code{flex:none;min-width:44px;text-align:center;font:700 13px/1.5 var(--tx);color:var(--teal,#4fc1c6);background:rgba(79,193,198,.1);border-radius:6px;padding:1px 6px}
+.fxr .arp,.fxm .arp{display:block;border:0;padding:0;margin:1px 0 0;font-size:13px;opacity:.85}
+.fxst{margin:4px 0 8px;padding-left:22px}
+.fxst li{margin:0 0 8px;padding-left:4px}
+.fxst li::marker{color:var(--teal,#4fc1c6);font-weight:800}
+.fxst li p{margin:0 0 2px}
+body.light .fxx{background:rgba(0,0,0,.03)}
+
+/* Dec 20 (Mo): Got it / Not yet per lesson part; questions locked until understood */
+.lfGot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.25)}
+.lfGot .lfGq{font-weight:700;margin-inline-end:auto}
+.lfGot .lfHelp{width:100%;color:var(--mut);font-size:14px}
+.lfLockQ{text-align:center;padding:22px 14px;margin:10px 0;border-radius:14px;border:1px dashed rgba(255,255,255,.2)}
+.lfLinks{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.lfLinks .lfx{margin:0}
+
+/* Dec 20 (Mo): account chip in every course header */
+#accBtn{width:auto;padding:0 10px;gap:6px;display:inline-flex;align-items:center;font:600 13px var(--f,inherit)}
+#accBtn .accN{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.accAdm{background:#f6c453;color:#1a1206;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800}
+@media(max-width:600px){#accBtn .accN{display:none}}
+/* Dec 20 (Mo): lesson = sections under each other */
+.lsFit{margin:8px 0 2px;font-size:14px;color:var(--mut)}
+.lsFit .arp{display:block;margin-top:4px}
+.lsBar{position:sticky;top:62px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;padding:10px 14px;border-radius:14px;background:var(--card,#141d3a);border:1px solid rgba(255,255,255,.1);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lsCount{font-size:14px}
+.lsSec{border:1px solid rgba(255,255,255,.1);border-radius:16px;margin:12px 0;overflow:hidden}
+.lsHead{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;cursor:pointer;font-size:17px}
+.lsHead b{flex:1}
+.lsChev{transition:transform .2s;opacity:.6}
+.lsSec.shut .lsChev{transform:rotate(-90deg)}
+.lsSec.shut .lsBody{display:none}
+.lsBody{padding:0 16px 14px}
+.lsSub{margin:18px 0 6px;font-size:15px}
+.lsNext{margin:14px 0;padding:16px;border-radius:16px;background:rgba(45,212,191,.07);border:1px solid rgba(45,212,191,.25)}
+.lsNext .lfLinks{margin-top:12px}
+
+/* Dec 20: long course names must not run under the header buttons on phones */
+@media(max-width:520px){html body #hud #brandBtn{flex:1 1 0!important;width:auto!important;overflow:hidden!important;margin-inline-end:6px}html body #hud #brandBtn b,html body #hud #brandBtn small .l1,html body #hud #brandBtn small .by{width:auto!important;max-width:100%;overflow:hidden!important;text-overflow:ellipsis!important}html body.longName #hud #brandBtn b{white-space:normal!important;font-size:11px!important;line-height:1.15!important}html body.longName #hud #brandBtn small .l1{display:none!important}}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
-<div id="splash" style="position:fixed;inset:0;z-index:9999;background:#0b1433;color:#e8eefc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 16px system-ui,sans-serif;transition:opacity .35s"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><defs><linearGradient id="lgHubS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16245a"/><stop offset="1" stop-color="#0b1433"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgHubS)"/><path d="M32 15L54 25L32 35L10 25Z" fill="#4fc1c6"/><path d="M19 30V40C19 45 45 45 45 40V30L32 36Z" fill="#f6c453"/><path d="M52 26V39" stroke="#9fb0dd" stroke-width="2.6" stroke-linecap="round"/><circle cx="52" cy="41" r="3.6" fill="#ff6b6b" stroke="#0b1433" stroke-width="1.4"/></svg><div>MBA Hub</div><div style="font-size:14px;opacity:.75">جاري التحميل… / Loading…</div><div style="width:160px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden"><div style="width:40%;height:100%;background:#4fc1c6;border-radius:4px;animation:spl 1.1s ease-in-out infinite"></div></div><div style="font-size:12px;opacity:.45;font-weight:500;margin-top:6px">by Mohamed ElBanna</div><style>@keyframes spl{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}#splash.gone{opacity:0;pointer-events:none}</style></div>
+<div id="splash" style="position:fixed;inset:0;z-index:9999;background:#0b1433;color:#e8eefc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 16px system-ui,sans-serif;transition:opacity .35s"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><defs><linearGradient id="lgHubS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16245a"/><stop offset="1" stop-color="#0b1433"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgHubS)"/><path d="M32 15L54 25L32 35L10 25Z" fill="#4fc1c6"/><path d="M19 30V40C19 45 45 45 45 40V30L32 36Z" fill="#f6c453"/><path d="M52 26V39" stroke="#9fb0dd" stroke-width="2.6" stroke-linecap="round"/><circle cx="52" cy="41" r="3.6" fill="#ff6b6b" stroke="#0b1433" stroke-width="1.4"/></svg><div>MBA Hub</div><div style="font-size:14px;opacity:.75">جاري التحميل… / Loading…</div><div style="width:160px;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden"><div style="width:40%;height:100%;background:#4fc1c6;border-radius:4px;animation:spl 1.1s ease-in-out infinite"></div></div><div style="font-size:12px;opacity:.45;font-weight:500;margin-top:6px">by Mohamed ElBanna</div><style>@keyframes spl{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}#splash.gone{opacity:0;pointer-events:none}
+
+</style></div>
 <div id="mediaBar" hidden style="position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:rgba(11,20,51,.95);border:1px solid rgba(79,193,198,.5);color:#e8eefc;border-radius:999px;padding:6px 14px;font:600 13px system-ui,sans-serif">📸 تحميل صور الوايت بورد… / Loading board photos…</div>
 
 <header id="hud">
@@ -755,7 +809,7 @@ body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-she
   <button class="nav" data-go="index"><span class="ic">📑</span><span data-ar="الفهرس: كل حاجة">Index: everything</span></button>
   <button class="nav" id="sideHub" type="button" style="display:none"><span class="ic">🎓</span><span>MBA Hub</span></button>
   <button class="nav" id="sideSet" type="button"><span class="ic">⚙️</span><span data-ar="الإعدادات">Settings</span></button>
-  <button class="nav" id="sideOut" type="button" data-swacc="1"><span class="ic">🚪</span><span data-ar="خروج">Sign out</span></button>
+  <button class="nav" id="sideOut" type="button" data-swacc="1"><span class="ic">🚪</span><span data-ar="غيّر الحساب / خروج">Switch account / Sign out</span></button>
   </div>
  </nav>
  <main>
@@ -818,14 +872,15 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
   const logo = '<svg viewBox="0 0 64 64" width="72" height="72"><rect width="64" height="64" rx="15" fill="#16245a"/><path d="M14 11V50H53" fill="none" stroke="#9fb0dd" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M19 17C27 33 37 41 51 44" fill="none" stroke="#4fc1c6" stroke-width="4.2" stroke-linecap="round"/><path d="M19 44C29 41 39 31 50 17" fill="none" stroke="#f6c453" stroke-width="4.2" stroke-linecap="round"/><circle cx="34.5" cy="34.5" r="4.2" fill="#ef6b6b"/></svg>';
   const BY = '<div style="font-weight:400;font-size:13.5px;letter-spacing:.2px;margin-top:2px;background:linear-gradient(90deg,#4fc1c6,#f6c453);-webkit-background-clip:text;background-clip:text;color:transparent">by Mohamed ElBanna</div>';
   const wait = msg => { box().innerHTML = '<div><div class="gLogo">' + hubLogo + '</div><h2 style="margin:14px 0 4px">MBA Hub</h2>' + BY + '<p style="opacity:.8;margin-top:14px">' + msg + '</p></div>'; };
+  const swMode = () => { try { return !!sessionStorage.getItem('ghSw'); } catch (e) { return false; } };
   const gate = err => {
     const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none';
     const g = box();
     g.innerHTML = '<div style="max-width:380px"><div class="gLogo">' + hubLogo + '</div><h2 style="margin:14px 0 4px">MBA Hub</h2><p style="opacity:.75;margin:0 0 4px;font-size:14px">MBA - Group 1MR</p>' + BY + '<div style="height:18px"></div>' +
-      '<p style="margin:0 0 14px">' + T('Sign in with the Google account that was added for you.', 'ادخل بحساب جوجل اللي اتضاف ليك.') + '</p><div id="gBtn" style="display:flex;justify-content:center;min-height:44px;color-scheme:light"></div>' +
+      '<p style="margin:0 0 14px">' + (swMode() ? T('Pick the Google account you want to use.', 'اختار حساب جوجل اللي عايز تدخل بيه.') : T('Sign in with the Google account that was added for you.', 'ادخل بحساب جوجل اللي اتضاف ليك.')) + '</p><div id="gBtn" style="display:flex;justify-content:center;min-height:44px;color-scheme:light"></div>' +
       (err ? '<p style="color:#f6c453;margin-top:14px">' + err + '</p>' : '') + (standalone() ? '' : '<div style="margin-top:22px"><button id="ghInst" style="background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer">📲 ' + T('Install the app', 'سطّب التطبيق') + '</button><div id="ghInstHow" style="font-size:13.5px;opacity:.85;margin-top:10px;line-height:1.5"></div></div>') + '</div>';
     const ib = document.getElementById('ghInst'); if (ib) ib.onclick = installNow;
-    const draw = () => { try { google.accounts.id.initialize({client_id: CID, callback: onCred, auto_select: true, itp_support: true, use_fedcm_for_prompt: true});
+    const draw = () => { try { google.accounts.id.initialize({client_id: CID, callback: onCred, auto_select: !swMode(), itp_support: true, use_fedcm_for_prompt: true});
       google.accounts.id.renderButton(document.getElementById('gBtn'), {theme: 'filled_blue', size: 'large', shape: 'pill', text: 'signin_with', locale: LG === 'ar' ? 'ar' : 'en'}); } catch (e) { setTimeout(draw, 300); } };
     if (window.google && google.accounts && google.accounts.id) draw(); else { const t = setInterval(() => { if (window.google && google.accounts && google.accounts.id) { clearInterval(t); draw(); } }, 200); }
   };
@@ -999,6 +1054,7 @@ const chooser = (code, H) => {
         '<div class="pop" role="dialog"><div class="popH">' + lg + '<div><b>' + esc(c.title) + '</b><small>' + esc(c.sub || '') + '</small></div></div>' +
         (c.soon ? '<div class="popS">' + T('Coming soon', 'قريب') + '</div>' : lk ? '<div class="popS">🔒 ' + T('Mohamed needs to open this course for you.', 'محمد لازم يفتحلك المادة دي.') + '</div>' : '<button class="popGo" data-c="' + esc(c.id) + '">' + T('Open', 'افتح') + ' ›</button>') + '</div></div>'; };
     g.innerHTML = '<style>' + ringCss + '.hubW{max-width:760px;width:100%;margin:auto;padding-bottom:40px}' +
+'.hubAcc{position:relative}#hubAccB{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;color:#e2e8f0;font:inherit;font-size:13px;padding:7px 12px;cursor:pointer;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hubAccM{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;background:#111a33;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.4);z-index:60}#hubAccM[hidden]{display:none}.hubAccWho{font-size:12px;opacity:.75;padding:6px 8px 8px}#hubAccM button{display:block;width:100%;text-align:left;background:none;border:0;color:#e2e8f0;font:inherit;font-size:14px;padding:9px 8px;border-radius:9px;cursor:pointer}#hubAccM button:hover{background:rgba(255,255,255,.07)}.hubAdm{background:#f6c453;color:#1a1206;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800}@media(max-width:600px){#hubAccB span{display:none}}' +
       '.hubTopBar{position:fixed;top:12px;right:14px;display:flex;align-items:center;gap:8px;z-index:40;height:auto}.hubLang{display:flex;align-items:center;height:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}.hubLang button{border:0;background:none;color:#cfd8f5;font:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}.hubLang button.on{background:#4fc1c6;color:#0b1433}@media(max-width:600px){.hubW{padding-top:40px}}#hubGear{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:999px;width:38px;height:38px;font-size:17px;cursor:pointer}.hAr{display:block;font-size:.78em;opacity:.75;font-weight:600;margin-top:2px}' +
       '#hubPeople{position:fixed;inset:0;z-index:400;background:rgba(5,10,30,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}#hubPeople .hp{width:min(720px,100%);background:linear-gradient(160deg,#1c2b66,#101b45);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px;text-align:start;box-shadow:0 18px 40px rgba(0,0,0,.5)}#hubPeople h3{margin:0 0 6px}#hubPeople .m{opacity:.7;font-size:13px;margin:0 0 12px}#hubPeople input{background:#0b1433;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:9px 10px;font:inherit;min-width:0}#hubPeople .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}#hubPeople .b{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}#hubPeople .b.p{background:#4fc1c6;color:#0b1433;border:0}#hubPeople .b.r{color:#ff8a8a}#hubPeople .b.on{background:color-mix(in srgb,var(--hc,#4fc1c6) 30%,transparent);border-color:var(--hc,#4fc1c6)}#hubPeople .u{border-top:1px solid rgba(255,255,255,.1);padding:12px 0}#hubPeople .u.off{opacity:.55}#hubPeople .u small{display:block;opacity:.65;font-size:12px;margin:2px 0 8px}#hubPeople .x{float:right}#hubPeople .lvG{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;margin-bottom:8px}#hubPeople .lv{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);border-radius:12px;padding:6px 8px;font-size:13px;font-weight:700;transition:background .3s}#hubPeople .lv.ok{background:color-mix(in srgb,var(--hc) 25%,transparent)}#hubPeople select{background:#0b1433;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px;font:inherit;font-size:12.5px}' +
       '.hubSec{margin-top:26px}.hubH{display:flex;align-items:baseline;justify-content:center;gap:10px}.hubH b{font-size:18px;letter-spacing:.6px}.hubH small{opacity:.6;font-size:12.5px}.hubE{opacity:.5;font-size:13px;padding:14px}' +
@@ -1018,10 +1074,10 @@ const chooser = (code, H) => {
       '.popGo{margin-top:12px;width:100%;padding:10px;border:0;border-radius:12px;background:var(--hc);color:#0b1433;font:inherit;font-weight:800;cursor:pointer}.popS{margin-top:10px;opacity:.7;font-size:13px}' +
       '@media(hover:none),(max-width:600px){.orbW:hover .pop{opacity:0;pointer-events:none}.orbW:hover .orb{transform:none}.orbW.sel .orb{transform:scale(1.12)}.pop{position:fixed;top:auto;bottom:16px;left:50%;width:min(420px,calc(100vw - 28px));transform:translate(-50%,20px)}.orbW.sel .pop{opacity:1;pointer-events:auto;transform:translate(-50%,0)}.orbW{width:104px}.orb{width:84px;height:84px}.orb svg{width:52px;height:52px}.hubG{gap:22px 18px}}' +
       '</style>' +
-      '<div class="hubTopBar"><div class="hubLang" role="group" aria-label="Language">' + [['en', 'EN'], ['enar', 'EN+EG'], ['ar', 'EG']].map(x => '<button data-lg="' + x[0] + '"' + (LG === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>').join('') + '</div>' + (H.admin ? '<button id="hubGear" title="' + T('People and access', 'الناس والصلاحيات') + '">⚙️</button>' : '') + '</div>' +
+      '<div class="hubTopBar"><div class="hubLang" role="group" aria-label="Language">' + [['en', 'EN'], ['enar', 'EN+EG'], ['ar', 'EG']].map(x => '<button data-lg="' + x[0] + '"' + (LG === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>').join('') + '</div>' + '<div class="hubAcc"><button id="hubAccB" title="' + esc(H.email || '') + '">👤 <span>' + esc(H.name || T('Account', 'الحساب')) + (H.admin ? ' · Admin' : '') + '</span> ▾</button><div id="hubAccM" hidden><div class="hubAccWho">' + T('Signed in as', 'داخل باسم') + ' <b>' + esc(H.name || '') + '</b>' + (H.admin ? ' <span class="hubAdm">Admin</span>' : '') + (H.email ? '<br><span style="opacity:.8">' + esc(H.email) + '</span>' : '') + '</div><button data-acc="sw">🔄 ' + T('Switch account', 'غيّر الحساب') + '</button><button data-acc="out">🚪 ' + T('Sign out', 'خروج') + '</button></div></div>' + (H.admin ? '<button id="hubGear" title="' + T('People and access', 'الناس والصلاحيات') + '">⚙️</button>' : '') + '</div>' +
       '<div class="hubW">' +
       hbRing(H) +
-      '<button id="hubOut" style="margin-top:30px;background:none;border:0;color:#9fb0dd;font:inherit;cursor:pointer;text-decoration:underline">' + T('Sign out', 'خروج') + '</button></div>';
+      '<button id="hubOut" style="margin-top:30px;background:none;border:0;color:#9fb0dd;font:inherit;cursor:pointer;text-decoration:underline">' + T('Switch account / Sign out', 'غيّر الحساب / خروج') + '</button></div>';
     const go = id => { try { localStorage.setItem(HK, id); sessionStorage.setItem(HK, id); } catch (e) {} openCourse(code, H, H.courses.find(c => c.id === id)); };
     const hover = matchMedia('(hover:hover) and (min-width:601px)').matches;
     g.querySelectorAll('.orb').forEach(b => b.onclick = e => { e.stopPropagation(); const w = b.closest('.orbW');
@@ -1029,7 +1085,11 @@ const chooser = (code, H) => {
       const was = w.classList.contains('sel'); g.querySelectorAll('.orbW.sel').forEach(x => x.classList.remove('sel')); if (!was) w.classList.add('sel'); });
     g.querySelectorAll('.popGo').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.c); });
     wire(g, H, go);
-    document.getElementById('hubOut').onclick = () => window.__ghSignOut();
+    document.getElementById('hubOut').onclick = () => window.__ghSwitch();
+    { const ab = document.getElementById('hubAccB'), am = document.getElementById('hubAccM');
+      ab.onclick = e => { e.stopPropagation(); am.hidden = !am.hidden; };
+      document.addEventListener('click', e => { if (!e.target.closest('.hubAcc')) am.hidden = true; });
+      am.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => b.dataset.acc === 'sw' ? window.__ghSwitch() : window.__ghSignOut()); }
     g.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => { setLG(b.dataset.lg); chooser(code, H); });
     const gear = document.getElementById('hubGear'); if (gear) gear.onclick = () => people(code, H);
   };
@@ -1086,6 +1146,7 @@ const chooser = (code, H) => {
     sp.style.display = 'flex'; sp.style.opacity = '1';
     try { sessionStorage.setItem('hubCMeta', JSON.stringify({title: c.title, sub: c.sub, color: c.color, logo: c.logo, icon: c.icon})); } catch (e) {} };
   const openCourse = (code, H, c) => {
+    window.__acct = {name: H.name || '', email: H.email || '', admin: !!H.admin};
     const fromHub = !!document.getElementById('hubInfo'); cSplash(c); const g0 = document.getElementById('ghGate'); if (g0) g0.style.display = 'none';
     const t0 = Date.now(), runC = js => setTimeout(() => run(js), fromHub ? Math.max(0, 750 - (Date.now() - t0)) : 0);
     window.__hubCourse = c; window.__hubCourses = H.courses; window.__hubAdmin = !!H.admin;
@@ -1120,6 +1181,7 @@ const chooser = (code, H) => {
       });
     });
   }
+  window.__ghSwitch = () => { try { sessionStorage.setItem('ghSw', '1'); localStorage.removeItem(CK); localStorage.removeItem(HK); sessionStorage.removeItem(HK); google.accounts.id.disableAutoSelect(); } catch (e) {} location.href = location.pathname; };
   window.__ghSignOut = () => { try { localStorage.removeItem(CK); localStorage.removeItem(HK); google.accounts.id.disableAutoSelect(); } catch (e) {} location.href = location.pathname; };
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (/[?&]signin=1/.test(location.search)) { try { localStorage.removeItem(CK); } catch (e) {} }
