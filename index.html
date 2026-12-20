@@ -701,6 +701,17 @@ body.simple #p-sheet [data-fm],body.simple #p-sheet [data-gl],body.simple #p-she
 .hubchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px}
 .hubchips .chip{font-size:12px;padding:4px 10px}
 .hubchips .chip.on{border-color:var(--teal,#4fc1c6);color:var(--teal,#4fc1c6)}
+
+/* Dec 20: continue where you left off */
+#resumeBar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:900;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));width:max-content;padding:10px 12px 10px 14px;border-radius:16px;background:var(--card,#16213f);border:1px solid var(--line,#2a3a66);box-shadow:0 14px 40px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+#resumeBar.on{transform:translate(-50%,0);opacity:1}
+#resumeBar .rsI{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal,#4fc1c6);color:#08122a;font-size:14px;flex:none;animation:rsP 1.8s ease-in-out infinite}
+@keyframes rsP{0%,100%{box-shadow:0 0 0 0 rgba(79,193,198,.5)}50%{box-shadow:0 0 0 8px rgba(79,193,198,0)}}
+#resumeBar .rsT{display:flex;flex-direction:column;min-width:0}
+#resumeBar .rsT small{opacity:.7;font-size:12px}
+#resumeBar .rsT b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#resumeBar .rsX{background:none;border:0;color:inherit;opacity:.6;font-size:15px;cursor:pointer;padding:4px}
+@media(max-width:720px){#resumeBar{bottom:calc(84px + env(safe-area-inset-bottom))}#resumeBar .rsT b{max-width:52vw}}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -890,10 +901,13 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     const extra = X.length ? '<div class="hbX"><div class="hbXh"><b>' + esc(xt.title || 'Extra') + '</b> · ' + T('Must pass', 'لازم تعديها') + '</div><div class="hbXr">' + X.map((c, k) => hbBub(c, k, ' x')).join('') + '</div></div>' : '';
     const ytabs = '<div class="hbY">' + years.map(y => '<span class="' + (y === yNow ? 'on' : 'off') + '">' + (y === 'Y1' ? T('Year 1', 'سنة أولى') : y === 'Y2' ? T('Year 2', 'سنة تانية') : esc(y)) + (y === yNow ? '' : ' · ' + T('later', 'بعدين')) + '</span>').join('') + '</div>';
     return ytabs + '<div class="hbRing"><svg class="hbOrb" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hbOG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cf2"/><stop offset=".35" stop-color="#4fc1c6"/><stop offset=".7" stop-color="#f6c453"/><stop offset="1" stop-color="#ef6b6b"/></linearGradient></defs>' +
-      '<circle class="hbO2" cx="50" cy="50" r="46"/><circle class="hbO" cx="50" cy="50" r="' + R + '"/></svg>' + nodes + '<div class="hbC" id="hubInfo"></div></div>' + extra +
+      '<circle class="hbO2" cx="50" cy="50" r="46"/><circle class="hbO" cx="50" cy="50" r="' + R + '"/></svg>' + '<svg class="hbTr" viewBox="0 0 100 100" aria-hidden="true"></svg>' + nodes + '<div class="hbTs"></div><div class="hbC" id="hubInfo"></div></div>' + extra +
       '<div class="hbM" id="hbM" hidden><div class="hbMc" role="dialog" aria-modal="true"><button class="hbMx" aria-label="Close">✕</button><div class="hbMh"></div><div class="hbMr"></div><div class="hbMi"></div></div></div>';
   };
-  const ringCss = '.hbY{display:flex;justify-content:center;gap:8px;margin-top:20px}.hbY span{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.hbY span.on{background:rgba(79,193,198,.18);box-shadow:inset 0 0 0 1px rgba(79,193,198,.6);color:#bff3f5}.hbY span.off{opacity:.45}' +
+  const ringCss = '.hbTr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.hbTr path{fill:none;stroke:var(--hc);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 1.2px var(--hc));animation:hbDraw .55s ease-out forwards}.hbTr path.bg{stroke:rgba(255,255,255,.07);stroke-width:1.6;filter:none}.hbTr .via{fill:#0b1433;stroke:var(--hc);stroke-width:.45;opacity:0;animation:hbFade .3s .35s forwards}.hbTr .run{fill:#fff;filter:drop-shadow(0 0 1.6px var(--hc)) drop-shadow(0 0 3px var(--hc));opacity:0;animation:hbFade .3s .5s forwards}@keyframes hbDraw{to{stroke-dashoffset:0}}@keyframes hbFade{to{opacity:1}}' +
+    '.hbTs{position:absolute;inset:0;pointer-events:none;z-index:3}.hbTn{position:absolute;width:0;height:0;pointer-events:auto}.hbTn .hbL{position:absolute;left:0;top:0;transform:translate(-50%,calc(clamp(54px,13vw,70px) / -2));width:clamp(96px,26vw,130px);animation:hbPop .4s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes hbPop{from{opacity:0;transform:translate(-50%,calc(clamp(54px,13vw,70px) / -2)) scale(.3)}}.hbTn .hbSl{width:clamp(54px,13vw,70px);height:clamp(54px,13vw,70px)}.hbTn .hbN{margin-top:6px}.hbTn .hbN b{font-size:clamp(11px,2.6vw,13px)}' +
+    '.hbC,.hbQ{transition:opacity .3s,transform .35s}.hbRing.br .hbC{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}.hbRing.br .hbQ:not(.on){opacity:.3}' +
+    '.hbY{display:flex;justify-content:center;gap:8px;margin-top:20px}.hbY span{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.hbY span.on{background:rgba(79,193,198,.18);box-shadow:inset 0 0 0 1px rgba(79,193,198,.6);color:#bff3f5}.hbY span.off{opacity:.45}' +
     '.hbRing{--S:min(520px,92vw);position:relative;width:var(--S);height:var(--S);margin:8px auto 4px}' +
     '.hbOrb{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
     '.hbO{fill:none;stroke:url(#hbOG);stroke-width:.55;opacity:.55;filter:drop-shadow(0 0 1.5px rgba(79,193,198,.6))}' +
@@ -940,7 +954,23 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
       b.onclick = e => { e.stopPropagation(); on(); if (!c.soon && !c.locked && !c.done) setTimeout(() => go(c.id), hover ? 0 : 350); }; });
     let pushed = false;
     const closeM = back => { if (M.hidden) return; M.hidden = true; showQ(''); if (pushed && !back) { pushed = false; history.back(); } pushed = false; };
-    const openQ = id => { const t = terms.find(x => x.id === id); if (!t) return; const st = hbQState(H, t); if (st.done || st.empty) return;
+    const ringE = g.querySelector('.hbRing'), TR = g.querySelector('.hbTr'), TS = g.querySelector('.hbTs'); let brQ = '';
+    const unbranch = () => { brQ = ''; if (ringE) ringE.classList.remove('br'); if (TR) TR.innerHTML = ''; if (TS) TS.innerHTML = ''; showQ(''); };
+    const branch = id => { const t = terms.find(x => x.id === id); if (!t || !ringE) return; const st = hbQState(H, t); if (st.done || st.empty) return; if (brQ === id) return; brQ = id;
+      const q = g.querySelector('.hbQ[data-q="' + id + '"]'), hc = q ? q.style.getPropertyValue('--hc') : '#4fc1c6';
+      const qx = parseFloat(q.style.left), qy = parseFloat(q.style.top), L = Math.hypot(50 - qx, 50 - qy) || 1, dx = (50 - qx) / L, dy = (50 - qy) / L, px = -dy, py = dx;
+      const n = st.L.length, gap = n <= 1 ? 0 : n === 2 ? 34 : 26, f = v => v.toFixed(2);
+      let paths = '', nodes = '';
+      st.L.forEach((c, k) => { const off = (k - (n - 1) / 2) * gap, nx = 50 + px * off, ny = 50 + py * off;
+        const a = [qx + dx * 8, qy + dy * 8], b = [qx + dx * L * 0.42, qy + dy * L * 0.42], b2 = [b[0] + px * off, b[1] + py * off], e = [nx - dx * 8.5, ny - dy * 8.5];
+        const d = 'M' + f(a[0]) + ' ' + f(a[1]) + ' L' + f(b[0]) + ' ' + f(b[1]) + ' L' + f(b2[0]) + ' ' + f(b2[1]) + ' L' + f(e[0]) + ' ' + f(e[1]);
+        paths += '<path class="bg" d="' + d + '"/><path d="' + d + '" pathLength="100" style="animation-delay:' + (k * 0.08).toFixed(2) + 's"/>' +
+          (off ? '<circle class="via" cx="' + f(b[0]) + '" cy="' + f(b[1]) + '" r=".9"/><circle class="via" cx="' + f(b2[0]) + '" cy="' + f(b2[1]) + '" r=".9"/>' : '') + '<circle class="via" cx="' + f(e[0]) + '" cy="' + f(e[1]) + '" r=".9"/>' +
+          '<circle class="run" r=".85"><animateMotion dur="' + (1.8 + k * 0.35).toFixed(2) + 's" repeatCount="indefinite" path="' + d + '"/></circle>';
+        nodes += '<div class="hbTn" style="left:' + f(nx) + '%;top:' + f(ny) + '%">' + hbBub(c, k, ' t') + '</div>'; });
+      TR.style.setProperty('--hc', hc); TR.innerHTML = paths; TS.innerHTML = nodes; ringE.classList.add('br'); bindC(TS, false); };
+    const openQ = id => branch(id);
+    const openQ0 = id => { const t = terms.find(x => x.id === id); if (!t) return; const st = hbQState(H, t); if (st.done || st.empty) return;
       const q = g.querySelector('.hbQ[data-q="' + id + '"]'); M.querySelector('.hbMc').style.setProperty('--hc', q ? q.style.getPropertyValue('--hc') : '#4fc1c6');
       Mh.innerHTML = '<b>' + esc(t.title) + '</b><small>' + esc(t.sub || '') + '</small>';
       Mr.innerHTML = st.L.map((c, k) => hbBub(c, k, ' m')).join(''); Mi.textContent = T(hover ? 'Point at a course, click to open it' : 'Tap a course to open it', hover ? 'قف على المادة ودوس عشان تفتحها' : 'دوس على المادة عشان تفتحها');
@@ -950,10 +980,11 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     addEventListener('popstate', () => { if (!M.hidden) { pushed = false; closeM(true); } });
     home();
     g.querySelectorAll('.hbQb').forEach(b => { const id = b.dataset.q;
-      if (hover) b.onmouseenter = () => showQ(id);
-      b.onclick = e => { e.stopPropagation(); showQ(id); setTimeout(() => openQ(id), hover ? 0 : 250); }; });
+      if (hover) b.onmouseenter = () => { showQ(id); branch(id); };
+      b.onclick = e => { e.stopPropagation(); if (!hover && brQ === id) { unbranch(); return; } showQ(id); branch(id); }; });
+    if (ringE) ringE.addEventListener('click', e => { if (brQ && !e.target.closest('.hbQb,.hbSl')) unbranch(); });
     const X = g.querySelector('.hbX'); if (X) bindC(X, false);
-    const ringEl = g.querySelector('.hbRing'); if (hover && ringEl) ringEl.onmouseleave = () => { if (M.hidden) showQ(''); };
+    const ringEl = g.querySelector('.hbRing'); if (hover && ringEl) ringEl.onmouseleave = () => { unbranch(); };
     if (X && hover) X.onmouseleave = () => X.querySelectorAll('.hbL').forEach(x => x.classList.remove('on'));
   };
 
@@ -1045,16 +1076,26 @@ const chooser = (code, H) => {
     load();
   };
 
+  /* Dec 20 (Mo): opening a course shows that course's own logo, name and colour while it loads, not "MBA Hub" */
+  const cSplash = c => { const sp = document.getElementById('splash'); if (!sp || !c) return;
+    const col = c.color || '#4fc1c6', lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/width="\d+" height="\d+"/, 'width="84" height="84"').replace(/id="(lg[^"]+)"/g, 'id="$1s"').replace(/url\(#(lg[^)]+)\)/g, 'url(#$1s)') : '<span style="font-size:60px">' + esc(c.icon || '📘') + '</span>';
+    sp.innerHTML = '<style>@keyframes csIn{from{opacity:0;transform:scale(.6)}}@keyframes csRing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.9);opacity:0}}@keyframes csBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@keyframes csUp{from{opacity:0;transform:translateY(10px)}}</style>' +
+      '<div style="position:relative;width:108px;height:108px;display:flex;align-items:center;justify-content:center;animation:csIn .45s cubic-bezier(.2,1.5,.4,1)"><i style="position:absolute;inset:0;border-radius:50%;border:2px solid ' + col + ';animation:csRing 1.4s ease-out infinite"></i><i style="position:absolute;inset:0;border-radius:50%;border:2px solid ' + col + ';animation:csRing 1.4s ease-out .7s infinite"></i><div style="border-radius:22px;box-shadow:0 0 40px ' + col + '66;display:flex">' + lg + '</div></div>' +
+      '<div style="font-size:20px;font-weight:800;margin-top:10px;animation:csUp .4s .1s ease backwards">' + esc(c.title || '') + '</div>' + (c.sub ? '<div style="font-size:13px;font-weight:500;opacity:.65;animation:csUp .4s .18s ease backwards">' + esc(c.sub) + '</div>' : '') +
+      '<div style="width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:6px"><div style="width:40%;height:100%;border-radius:4px;background:' + col + ';animation:csBar 1.1s ease-in-out infinite"></div></div>';
+    sp.style.display = 'flex'; sp.style.opacity = '1';
+    try { sessionStorage.setItem('hubCMeta', JSON.stringify({title: c.title, sub: c.sub, color: c.color, logo: c.logo, icon: c.icon})); } catch (e) {} };
   const openCourse = (code, H, c) => {
+    const fromHub = !!document.getElementById('hubInfo'); cSplash(c); const g0 = document.getElementById('ghGate'); if (g0) g0.style.display = 'none';
+    const t0 = Date.now(), runC = js => setTimeout(() => run(js), fromHub ? Math.max(0, 750 - (Date.now() - t0)) : 0);
     window.__hubCourse = c; window.__hubCourses = H.courses; window.__hubAdmin = !!H.admin;
     iget(cKey(c)).then(k => {
       if (k && k.js && !/[?&]u=/.test(location.search)) {
-        run(k.js);
+        runC(k.js);
         window.__apiCall('getText', [vName(c), code]).then(v => { if (JSON.parse(v).b !== k.b) fetchBundle(code, c).catch(() => {}); }).catch(() => {});
         return;
       }
-      wait(T('Loading your lessons…', 'بنحمّل الدروس…'));
-      fetchBundle(code, c).then(run).catch(e => { if (/NOACCESS|code|Not allowed|denied/i.test(String(e))) { try { localStorage.removeItem(CK); } catch (x) {} gate(''); } else wait(T('No connection. Pull down to try again.', 'مفيش اتصال. جرّب تاني.')); });
+      fetchBundle(code, c).then(runC).catch(e => { const sp = document.getElementById('splash'); if (sp) sp.style.display = 'none'; const gg = document.getElementById('ghGate'); if (gg) gg.style.display = 'flex'; if (/NOACCESS|code|Not allowed|denied/i.test(String(e))) { try { localStorage.removeItem(CK); } catch (x) {} gate(''); } else wait(T('No connection. Pull down to try again.', 'مفيش اتصال. جرّب تاني.')); });
     });
   };
   const pick = (code, H) => {
@@ -1083,6 +1124,7 @@ const chooser = (code, H) => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (/[?&]signin=1/.test(location.search)) { try { localStorage.removeItem(CK); } catch (e) {} }
   const code = (() => { try { return localStorage.getItem(CK) || ''; } catch (e) { return ''; } })();
+  try { const m = sessionStorage.getItem('hubCMeta'); if (code && sessionStorage.getItem(HK) && m) cSplash(JSON.parse(m)); } catch (e) {}
   if (code) start(code); else gate('');
 })();
 </script>
