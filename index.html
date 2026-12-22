@@ -764,6 +764,37 @@ body.light .fxx{background:rgba(0,0,0,.03)}
 
 /* Dec 20: long course names must not run under the header buttons on phones */
 @media(max-width:520px){html body #hud #brandBtn{flex:1 1 0!important;width:auto!important;overflow:hidden!important;margin-inline-end:6px}html body #hud #brandBtn b,html body #hud #brandBtn small .l1,html body #hud #brandBtn small .by{width:auto!important;max-width:100%;overflow:hidden!important;text-overflow:ellipsis!important}html body.longName #hud #brandBtn b{white-space:normal!important;font-size:11px!important;line-height:1.15!important}html body.longName #hud #brandBtn small .l1{display:none!important}}
+.ttsBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.ttsBar audio{width:100%;max-width:420px;height:36px}
+
+/* Dec 21 (Mo): Back sits with the content (one step back), not in the far top-left corner */
+#hud #backBtn{display:none!important}
+#ctxBack{position:sticky;top:calc(var(--hudH) + 8px);z-index:40;display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(11,20,51,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:background .2s,transform .15s}
+#ctxBack[hidden]{display:none}
+#ctxBack .cbA{font-size:17px;line-height:1;transition:transform .2s}
+#ctxBack:hover{background:rgba(79,193,198,.18)}
+#ctxBack:hover .cbA{transform:translateX(-3px)}
+#ctxBack:active{transform:scale(.97)}
+body.light #ctxBack{background:rgba(255,255,255,.9)}
+@media(max-width:430px){#ctxBack{top:calc(var(--hudH) + 6px);padding:6px 12px 6px 9px;font-size:13px;margin-bottom:10px}}
+
+/* Dec 22: financial statements */
+.stBox{border:1px solid var(--line,rgba(255,255,255,.12));border-radius:14px;padding:10px 14px;margin:10px 0;background:rgba(255,255,255,.02)}
+.stBox>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}
+.stBox>summary::-webkit-details-marker{display:none}
+.stBox>summary b::before{content:'▸ ';opacity:.6}.stBox[open]>summary b::before{content:'▾ '}
+.stQ{font-size:13px}
+.stT{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.stT th{text-align:left;font-size:12.5px;opacity:.7;border-bottom:1px solid var(--line,rgba(255,255,255,.15));padding:4px 6px}
+.stT td{padding:4px 6px;vertical-align:top}
+.stT .stN{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}
+.stT .stH td{font-weight:800;letter-spacing:.04em;padding-top:12px;color:var(--acc,#5fd3c6)}
+.stT .stH2 td{font-weight:700;padding-top:8px;opacity:.9}
+.stT .stI td:first-child{padding-left:18px}
+.stT .stS td{font-weight:700;border-top:1px solid var(--line,rgba(255,255,255,.15))}
+.stT .stTot td{font-weight:800;border-top:2px solid currentColor;border-bottom:3px double currentColor}
+.stTrap{border-top:1px dashed var(--line,rgba(255,255,255,.12));padding:8px 2px}
+.stTrap>summary{cursor:pointer;font-weight:600}
+.stTrap p{margin:6px 0 0}
 </style>
 <meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1433"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="robots" content="noindex,nofollow"><script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body>
@@ -813,6 +844,7 @@ body.light .fxx{background:rgba(0,0,0,.03)}
   </div>
  </nav>
  <main>
+  <button type="button" id="ctxBack" hidden aria-label="Back"><span class="cbA">←</span><span class="cbT" data-ar="رجوع">Back</span></button>
   <section class="panel act" id="p-home"><div class="card hl" id="noJs" style="margin-top:20px"><h3>⏳ Loading… / جاري التحميل…</h3><p>If this message stays, the app is open in a viewer that does not run apps (Files, WhatsApp, Drive preview). Open the file in <b>Chrome</b> or <b>Safari</b> instead: tap ⋮ → Open with → Chrome.</p><p dir="rtl" style="text-align:right">لو الرسالة دي فضلت ظاهرة، يبقى الملف مفتوح في برنامج عرض مش بيشغّل التطبيقات (الملفات، الواتساب، معاينة الدرايف). افتحه بـ <b>Chrome</b> أو <b>Safari</b>: دوس ⋮ ← فتح باستخدام ← Chrome.</p></div></section>
   <section class="panel" id="p-path"></section>
   <section class="panel" id="p-study"><div class="ph"><h2 data-ar="📘 الدروس">📘 Lessons</h2><span class="mut" data-ar="دوس «فهمتها» على كل كارت تخلصه">Tap “Got it” on each card you finish</span></div><div class="tabs" id="studyTabs"></div><div id="studyBody"></div></section>
