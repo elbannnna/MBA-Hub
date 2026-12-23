@@ -1137,7 +1137,7 @@ const chooser = (code, H) => {
     const close = () => w.remove();
     w.onclick = e => { if (e.target === w) close(); };
     const shell = inner => '<div class="hp"><button class="b x" id="hpX">✕</button><h3>👥 ' + T2('People and access', 'الناس والصلاحيات') + '</h3><p class="m">' +
-      T('One list for all courses. For each course pick: Hidden (not shown), Locked (shown, says you open it), Simple, Full, or a 24 h free Full day. Reset progress is inside each course (⚙ there).', 'قايمة واحدة لكل المواد. لكل مادة اختار: مخفية (مش بتظهر)، مقفولة (بتظهر وبتقوله إنك لازم تفتحهاله)، بسيط، كامل، أو يوم كامل مجاني 24 ساعة. تصفير التقدم جوه كل مادة (⚙ بتاعتها).') + '</p>' +
+      T('One switch per person: 🚀 Full opens every course on Full. Off = Simple. Per-course choices are under “More”. Your 2nd account is always Full.', 'زرار واحد لكل شخص: 🚀 كامل بيفتحله كل المواد كامل. لو قفلته يبقى بسيط. اختيارات كل مادة لوحدها تحت “أكتر”. حسابك التاني دايمًا كامل.') + '</p>' +
       '<div class="row"><input id="hpMail" type="email" placeholder="' + T('Gmail, e.g. ahmed@gmail.com', 'الجيميل، مثلًا ahmed@gmail.com') + '" style="flex:2;min-width:190px"><input id="hpName" placeholder="' + T('Name', 'الاسم') + '" style="flex:1;min-width:110px"></div>' +
       '<div class="row" id="hpNew">' + open.map(c => '<button class="b' + (c.id === 'econ' ? ' on' : '') + '" data-nc="' + esc(c.id) + '" style="--hc:' + esc(c.color || '#4fc1c6') + '">' + esc(c.short || c.title) + '</button>').join('') + '<button class="b p" id="hpAdd">➕ ' + T('Add', 'ضيف') + '</button></div>' +
       '<div id="hpList">' + inner + '</div></div>';
@@ -1154,13 +1154,26 @@ const chooser = (code, H) => {
     };
     const row = u => { const mine = Array.isArray(u.courses) ? u.courses : ['econ'];
       return '<div class="u' + (u.on ? '' : ' off') + '"><b>' + esc(u.name) + '</b> <span style="opacity:.7">' + esc(u.email || '') + '</span><small>' + (u.on ? T('Active', 'شغال') : T('Paused', 'متوقف')) + ' • ' + T('last opened', 'آخر فتح') + ': ' + (u.seen ? new Date(u.seen).toLocaleString() : T('not yet', 'لسه')) + '</small>' +
-        '<div class="lvG">' + open.map(c => { const cur = (u.lv && u.lv[c.id]) || (mine.indexOf(c.id) >= 0 ? 'trial' : 'hidden'); return '<label class="lv" style="--hc:' + esc(c.color || '#4fc1c6') + '"><span>' + esc(c.short || c.title) + '</span><select data-ul="' + esc(u.code) + '" data-c="' + esc(c.id) + '">' + LVL.map(l => '<option value="' + l[0] + '"' + (cur === l[0] ? ' selected' : '') + '>' + l[1] + ' ' + T(l[2], l[3]) + '</option>').join('') + '</select></label>'; }).join('') + '</div>' +
+        (() => { const lv = c => (u.lv && u.lv[c.id]) || (mine.indexOf(c.id) >= 0 ? 'trial' : 'hidden'), allF = open.every(c => lv(c) === 'full'), fullN = open.filter(c => lv(c) === 'full').map(c => esc(c.short || c.title));
+          return '<div class="row" style="align-items:center;margin-top:8px"><button class="b' + (allF ? ' on' : '') + '" data-allf="' + esc(u.code) + '" data-v="' + (allF ? 0 : 1) + '" style="--hc:#7c4dff;min-width:150px">' + (allF ? '🚀 ' + T('Full: every course', 'كامل: كل المواد') : '🌱 ' + T('Simple · tap for Full', 'بسيط · دوس للكامل')) + '</button>' +
+            '<small style="opacity:.75">' + (allF ? '' : fullN.length ? T('Full in: ', 'كامل في: ') + fullN.join(', ') : '') + '</small></div>'; })() +
+        '<details class="lvMore"><summary style="cursor:pointer;opacity:.8;font-size:13px;margin:6px 0">' + T('More: per course', 'أكتر: كل مادة لوحدها') + '</summary>' +
+        '<div class="lvG">' + open.map(c => { const cur = (u.lv && u.lv[c.id]) || (mine.indexOf(c.id) >= 0 ? 'trial' : 'hidden'); return '<label class="lv" style="--hc:' + esc(c.color || '#4fc1c6') + '"><span>' + esc(c.short || c.title) + '</span><select data-ul="' + esc(u.code) + '" data-c="' + esc(c.id) + '">' + LVL.map(l => '<option value="' + l[0] + '"' + (cur === l[0] ? ' selected' : '') + '>' + l[1] + ' ' + T(l[2], l[3]) + '</option>').join('') + '</select></label>'; }).join('') + '</div>' + '</details>' +
         '<div class="row"><button class="b" data-cp="' + esc(u.email || '') + '">📋 ' + T('Copy invite', 'انسخ الدعوة') + '</button><button class="b" data-on="' + esc(u.code) + '" data-v="' + (u.on ? 0 : 1) + '">' + (u.on ? '⏸️ ' + T('Pause', 'وقّف') : '▶️ ' + T('Resume', 'شغّل')) + '</button><button class="b r" data-del="' + esc(u.code) + '">🗑️ ' + T('Delete', 'امسح') + '</button></div></div>'; };
     const load = () => {
       w.innerHTML = shell('<p class="m">⏳</p>'); bind();
       window.__apiCall('listUsers', [code]).then(L => {
         document.getElementById('hpList').innerHTML = L.length ? L.map(row).join('') : '<p class="m">' + T('Nobody added yet.', 'لسه مفيش حد.') + '</p>';
         w.querySelectorAll('[data-ul]').forEach(s => s.onchange = () => { s.disabled = true; window.__apiCall('setLevel', [s.dataset.ul, s.dataset.c, s.value, code]).then(() => { s.disabled = false; s.closest('.lv').classList.add('ok'); setTimeout(() => s.closest('.lv') && s.closest('.lv').classList.remove('ok'), 1200); }).catch(() => { s.disabled = false; alert(T('Could not save. Try again.', 'ماتحفظش. جرّب تاني.')); load(); }); });
+        const setAll = (uc, lvl) => open.reduce((pr, c) => pr.then(() => window.__apiCall('setLevel', [uc, c.id, lvl, code])), Promise.resolve());
+        w.querySelectorAll('[data-allf]').forEach(b => b.onclick = () => { b.disabled = true; b.textContent = '⏳'; (() => { const uc = b.dataset.allf, u = L.find(x => x.code === uc) || {}, K = 'hubPrevLv:' + uc;
+            if (b.dataset.v === '1') { try { localStorage.setItem(K, JSON.stringify(u.lv || {})); } catch (e) {} return setAll(uc, 'full'); }
+            let prev = null; try { prev = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+            /* off = put back what they had before the switch went on (hidden/locked stay as they were) */
+            return open.reduce((pr, c) => pr.then(() => window.__apiCall('setLevel', [uc, c.id, (prev && prev[c.id] && prev[c.id] !== 'full') ? prev[c.id] : 'simple', code])), Promise.resolve()); })().then(load).catch(() => { b.disabled = false; alert(T('Could not save. Try again.', 'معرفتش أحفظ. جرّب تاني.')); }); });
+        /* Mo (Dec 23): his own 2nd account is always Full everywhere, so it never needs opening */
+        const me2 = L.find(u => /2nd account/i.test(u.name || '') && open.some(c => !u.lv || u.lv[c.id] !== 'full'));
+        if (me2 && !w.dataset.me2) { w.dataset.me2 = 1; setAll(me2.code, 'full').then(load).catch(() => {}); }
         w.querySelectorAll('[data-uc]').forEach(b => b.onclick = () => { const L2 = JSON.parse(b.dataset.l), id = b.dataset.c, n = L2.indexOf(id) >= 0 ? L2.filter(x => x !== id) : L2.concat(id); b.disabled = true; window.__apiCall('setCourses', [b.dataset.uc, n, code]).then(load).catch(() => { b.disabled = false; }); });
         w.querySelectorAll('[data-on]').forEach(b => b.onclick = () => { b.disabled = true; window.__apiCall('setUser', [b.dataset.on, b.dataset.v === '1', code]).then(load).catch(() => { b.disabled = false; }); });
         w.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T('Tap again to delete', 'دوس تاني عشان تمسح'); return; } b.disabled = true; window.__apiCall('removeUser', [b.dataset.del, code]).then(load).catch(() => { b.disabled = false; }); });
@@ -1170,6 +1183,7 @@ const chooser = (code, H) => {
     load();
   };
 
+  window.__dbgPeople = people; window.__dbgChooser = (c, H) => chooser(c, H);
   /* Dec 20 (Mo): opening a course shows that course's own logo, name and colour while it loads, not "MBA Hub" */
   const cSplash = c => { const sp = document.getElementById('splash'); if (!sp || !c) return;
     const col = c.color || '#4fc1c6', lg = c.logo && /^<svg /.test(c.logo) ? c.logo.replace(/width="\d+" height="\d+"/, 'width="84" height="84"').replace(/id="(lg[^"]+)"/g, 'id="$1s"').replace(/url\(#(lg[^)]+)\)/g, 'url(#$1s)') : '<span style="font-size:60px">' + esc(c.icon || '📘') + '</span>';
