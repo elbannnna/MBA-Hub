@@ -932,7 +932,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
   const onCred = resp => {
     wait(T('Signing you in…', 'بندخّلك…'));
     window.__apiCall('signin', [resp.credential]).then(r => {
-      if (r && r.code) { try { localStorage.setItem(CK, r.code); } catch (e) {} start(r.code); return; }
+      if (r && r.code) { try { localStorage.setItem(CK, r.code); } catch (e) {} iput('hub', null).then(() => start(r.code)); return; }
       const e = r && r.err === 'notlisted' ? T('This Google account is not on the list yet', 'حساب جوجل ده لسه مش في القايمة') + (r.email ? ': <b dir="ltr">' + r.email + '</b>' : '') + '. ' + T('Ask the person who shared the app to add it.', 'اطلب من اللي بعتلك التطبيق يضيفه.')
         : r && r.err === 'paused' ? T('Your access is paused.', 'دخولك متوقف.') : T('Sign-in did not work. Try again.', 'الدخول ما نجحش. جرّب تاني.') + (r && r.why ? ' (' + r.why + ')' : '');
       gate(e);
@@ -986,10 +986,11 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
     const xt = (H.terms || []).find(t => t.kind === 'extra'), X = xt ? H.courses.filter(c => (c.term || '') === xt.id) : [];
     hbEnded(H);
     const extra = X.length ? '<div class="hbX" id="hbGateX"><div class="hbXh"><b>🔑 ' + T('Pass one to open Semester 2', 'عدّي واحد منهم عشان يتفتح سمستر 2') + '</b><br><small>' + T('English Placement Test or MBA Admission Test (AMAT)', 'امتحان تحديد مستوى الإنجليزي أو امتحان القبول AMAT') + '</small></div><div class="hbXr">' + X.map((c, k) => hbBub(c, k, ' x')).join('') + '</div></div>' : '';
+    const PV = H.courses.filter(c => c.private), priv = PV.length ? '<div class="hbX hbPv"><div class="hbXh"><b style="color:#34d399">🔐 ' + T('Private course', 'كورس خاص') + '</b><br><small>' + T('Only people it was opened for can see it', 'مابيظهرش غير للي اتفتحله') + '</small></div><div class="hbXr">' + PV.map((c, k) => hbBub(c, k, ' x')).join('') + '</div></div>' : '';
     const ytabs = '<div class="hbY">' + years.map(y => '<span class="' + (y === yNow ? 'on' : 'off') + '">' + (y === 'Y1' ? T('Year 1', 'سنة أولى') : y === 'Y2' ? T('Year 2', 'سنة تانية') : esc(y)) + (y === yNow ? '' : ' · ' + T('later', 'بعدين')) + '</span>').join('') + '</div>';
     const semL = n === 4 ? '<div class="hbSem s1">' + T('Semester 1', 'سمستر 1') + '<small>Q1 + Q2</small></div><div class="hbSem s2">' + T('Semester 2', 'سمستر 2') + '<small>Q3 + Q4 · 🔒</small></div>' + '<button class="hbGate" id="hbGate" title="' + T('Pass English Placement or AMAT', 'عدّي الإنجليزي أو AMAT') + '">🔑<small>' + T('English or AMAT', 'إنجليزي أو AMAT') + '</small></button>' : '';
     return ytabs + '<div class="hbRing"><svg class="hbOrb" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hbOG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cf2"/><stop offset=".35" stop-color="#4fc1c6"/><stop offset=".7" stop-color="#f6c453"/><stop offset="1" stop-color="#ef6b6b"/></linearGradient></defs>' +
-      '<circle class="hbO2" cx="50" cy="50" r="46"/><circle class="hbO" cx="50" cy="50" r="' + R + '"/></svg>' + '<svg class="hbTr" viewBox="0 0 100 100" aria-hidden="true"></svg>' + nodes + semL + '<div class="hbTs"></div><div class="hbC" id="hubInfo"></div></div>' + extra +
+      '<circle class="hbO2" cx="50" cy="50" r="46"/><circle class="hbO" cx="50" cy="50" r="' + R + '"/></svg>' + '<svg class="hbTr" viewBox="0 0 100 100" aria-hidden="true"></svg>' + nodes + semL + '<div class="hbTs"></div><div class="hbC" id="hubInfo"></div></div>' + extra + priv +
       '<div class="hbM" id="hbM" hidden><div class="hbMc" role="dialog" aria-modal="true"><button class="hbMx" aria-label="Close">✕</button><div class="hbMh"></div><div class="hbMr"></div><div class="hbMi"></div></div></div>';
   };
   const ringCss = '.hbSem{position:absolute;z-index:2;white-space:nowrap;font:700 12px system-ui,sans-serif;color:#9fb0dd;text-align:center;letter-spacing:.04em;pointer-events:none}.hbSem small{display:block;font-weight:500;font-size:10px;opacity:.7}.hbSem.s1{left:82%;top:14%}.hbSem.s2{left:18%;top:86%;transform:translate(-50%,-50%)}.hbSem.s1{transform:translate(-50%,-50%)}.hbGate{position:absolute;left:75.5%;top:75.5%;transform:translate(-50%,-50%);z-index:2;width:clamp(44px,11vw,56px);height:clamp(44px,11vw,56px);border-radius:50%;border:2px dashed #f6c453;background:#0b1433;color:#f6c453;font-size:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.hbGate small{position:absolute;top:100%;margin-top:4px;white-space:nowrap;font:600 10px system-ui,sans-serif;color:#f6c453}.hbGate:hover{background:#16245a}#hbGateX.flash{animation:hbFl 1.2s}@keyframes hbFl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #f6c453}}.hbTr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.hbTr path{fill:none;stroke:var(--hc);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 1.2px var(--hc));animation:hbDraw .55s ease-out forwards}.hbTr path.bg{stroke:rgba(255,255,255,.07);stroke-width:1.6;filter:none}.hbTr .via{fill:#0b1433;stroke:var(--hc);stroke-width:.45;opacity:0;animation:hbFade .3s .35s forwards}.hbTr .run{fill:#fff;filter:drop-shadow(0 0 1.6px var(--hc)) drop-shadow(0 0 3px var(--hc));opacity:0;animation:hbFade .3s .5s forwards}@keyframes hbDraw{to{stroke-dashoffset:0}}@keyframes hbFade{to{opacity:1}}' +
@@ -1072,9 +1073,9 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__bip 
       if (hover) b.onmouseenter = () => { showQ(id); branch(id); };
       b.onclick = e => { e.stopPropagation(); if (!hover && brQ === id) { unbranch(); return; } showQ(id); branch(id); }; });
     if (ringE) ringE.addEventListener('click', e => { if (brQ && !e.target.closest('.hbQb,.hbSl')) unbranch(); });
-    const X = g.querySelector('.hbX'); if (X) bindC(X, false);
+    const XS = g.querySelectorAll('.hbX'); XS.forEach(X => bindC(X, false));
     const ringEl = g.querySelector('.hbRing'); if (hover && ringEl) ringEl.onmouseleave = () => { unbranch(); };
-    if (X && hover) X.onmouseleave = () => X.querySelectorAll('.hbL').forEach(x => x.classList.remove('on'));
+    if (hover) XS.forEach(X => X.onmouseleave = () => X.querySelectorAll('.hbL').forEach(x => x.classList.remove('on')));
   };
 
 const chooser = (code, H) => {
@@ -1133,7 +1134,7 @@ const chooser = (code, H) => {
   const people = (code, H) => {
     let w = document.getElementById('hubPeople'); if (w) w.remove();
     w = document.createElement('div'); w.id = 'hubPeople'; document.getElementById('ghGate').appendChild(w);
-    const open = H.courses.filter(c => !c.soon || H.admin);
+    const open = H.courses.filter(c => !c.soon || H.admin), pub = open.filter(c => !c.private);
     const close = () => w.remove();
     w.onclick = e => { if (e.target === w) close(); };
     const shell = inner => '<div class="hp"><button class="b x" id="hpX">✕</button><h3>👥 ' + T2('People and access', 'الناس والصلاحيات') + '</h3><p class="m">' +
@@ -1154,7 +1155,7 @@ const chooser = (code, H) => {
     };
     const row = u => { const mine = Array.isArray(u.courses) ? u.courses : ['econ'];
       return '<div class="u' + (u.on ? '' : ' off') + '"><b>' + esc(u.name) + '</b> <span style="opacity:.7">' + esc(u.email || '') + '</span><small>' + (u.on ? T('Active', 'شغال') : T('Paused', 'متوقف')) + ' • ' + T('last opened', 'آخر فتح') + ': ' + (u.seen ? new Date(u.seen).toLocaleString() : T('not yet', 'لسه')) + '</small>' +
-        (() => { const lv = c => (u.lv && u.lv[c.id]) || (mine.indexOf(c.id) >= 0 ? 'trial' : 'hidden'), allF = open.every(c => lv(c) === 'full'), fullN = open.filter(c => lv(c) === 'full').map(c => esc(c.short || c.title));
+        (() => { const lv = c => (u.lv && u.lv[c.id]) || (mine.indexOf(c.id) >= 0 ? 'trial' : 'hidden'), allF = pub.every(c => lv(c) === 'full'), fullN = open.filter(c => lv(c) === 'full').map(c => esc(c.short || c.title));
           return '<div class="row" style="align-items:center;margin-top:8px"><button class="b' + (allF ? ' on' : '') + '" data-allf="' + esc(u.code) + '" data-v="' + (allF ? 0 : 1) + '" style="--hc:#7c4dff;min-width:150px">' + (allF ? '🚀 ' + T('Full: every course', 'كامل: كل المواد') : '🌱 ' + T('Simple · tap for Full', 'بسيط · دوس للكامل')) + '</button>' +
             '<small style="opacity:.75">' + (allF ? '' : fullN.length ? T('Full in: ', 'كامل في: ') + fullN.join(', ') : '') + '</small></div>'; })() +
         '<details class="lvMore"><summary style="cursor:pointer;opacity:.8;font-size:13px;margin:6px 0">' + T('More: per course', 'أكتر: كل مادة لوحدها') + '</summary>' +
@@ -1165,14 +1166,14 @@ const chooser = (code, H) => {
       window.__apiCall('listUsers', [code]).then(L => {
         document.getElementById('hpList').innerHTML = L.length ? L.map(row).join('') : '<p class="m">' + T('Nobody added yet.', 'لسه مفيش حد.') + '</p>';
         w.querySelectorAll('[data-ul]').forEach(s => s.onchange = () => { s.disabled = true; window.__apiCall('setLevel', [s.dataset.ul, s.dataset.c, s.value, code]).then(() => { s.disabled = false; s.closest('.lv').classList.add('ok'); setTimeout(() => s.closest('.lv') && s.closest('.lv').classList.remove('ok'), 1200); }).catch(() => { s.disabled = false; alert(T('Could not save. Try again.', 'ماتحفظش. جرّب تاني.')); load(); }); });
-        const setAll = (uc, lvl) => open.reduce((pr, c) => pr.then(() => window.__apiCall('setLevel', [uc, c.id, lvl, code])), Promise.resolve());
+        const setAll = (uc, lvl) => pub.reduce((pr, c) => pr.then(() => window.__apiCall('setLevel', [uc, c.id, lvl, code])), Promise.resolve());
         w.querySelectorAll('[data-allf]').forEach(b => b.onclick = () => { b.disabled = true; b.textContent = '⏳'; (() => { const uc = b.dataset.allf, u = L.find(x => x.code === uc) || {}, K = 'hubPrevLv:' + uc;
             if (b.dataset.v === '1') { try { localStorage.setItem(K, JSON.stringify(u.lv || {})); } catch (e) {} return setAll(uc, 'full'); }
             let prev = null; try { prev = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
             /* off = put back what they had before the switch went on (hidden/locked stay as they were) */
-            return open.reduce((pr, c) => pr.then(() => window.__apiCall('setLevel', [uc, c.id, (prev && prev[c.id] && prev[c.id] !== 'full') ? prev[c.id] : 'simple', code])), Promise.resolve()); })().then(load).catch(() => { b.disabled = false; alert(T('Could not save. Try again.', 'معرفتش أحفظ. جرّب تاني.')); }); });
+            return pub.reduce((pr, c) => pr.then(() => window.__apiCall('setLevel', [uc, c.id, (prev && prev[c.id] && prev[c.id] !== 'full') ? prev[c.id] : 'simple', code])), Promise.resolve()); })().then(load).catch(() => { b.disabled = false; alert(T('Could not save. Try again.', 'معرفتش أحفظ. جرّب تاني.')); }); });
         /* Mo (Dec 23): his own 2nd account is always Full everywhere, so it never needs opening */
-        const me2 = L.find(u => /2nd account/i.test(u.name || '') && open.some(c => !u.lv || u.lv[c.id] !== 'full'));
+        const me2 = L.find(u => /2nd account/i.test(u.name || '') && pub.some(c => !u.lv || u.lv[c.id] !== 'full'));
         if (me2 && !w.dataset.me2) { w.dataset.me2 = 1; setAll(me2.code, 'full').then(load).catch(() => {}); }
         w.querySelectorAll('[data-uc]').forEach(b => b.onclick = () => { const L2 = JSON.parse(b.dataset.l), id = b.dataset.c, n = L2.indexOf(id) >= 0 ? L2.filter(x => x !== id) : L2.concat(id); b.disabled = true; window.__apiCall('setCourses', [b.dataset.uc, n, code]).then(load).catch(() => { b.disabled = false; }); });
         w.querySelectorAll('[data-on]').forEach(b => b.onclick = () => { b.disabled = true; window.__apiCall('setUser', [b.dataset.on, b.dataset.v === '1', code]).then(load).catch(() => { b.disabled = false; }); });
