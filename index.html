@@ -1127,6 +1127,9 @@ const chooser = (code, H) => {
       am.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => b.dataset.acc === 'sw' ? window.__ghSwitch() : window.__ghSignOut()); }
     g.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => { setLG(b.dataset.lg); chooser(code, H); });
     const gear = document.getElementById('hubGear'); if (gear) gear.onclick = () => people(code, H);
+    /* Dec 27 (Mo): one press on the hub brings every course to its newest build (clears each saved course bundle; progress is online and untouched) */
+    { const tb = document.querySelector('.hubTopBar'); if (tb && !document.getElementById('hubUpd')) { const ub = document.createElement('button'); ub.id = 'hubUpd'; ub.className = 'hubIconBtn'; ub.title = T('Update all courses', 'حدّث كل الكورسات'); ub.textContent = '🔄'; ub.style.cssText = 'background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:16px'; tb.insertBefore(ub, tb.lastElementChild);
+      ub.onclick = async () => { ub.disabled = true; ub.textContent = '⏳'; try { const d = await idb(); await new Promise(ok => { const t = d.transaction(ST, 'readwrite'), os = t.objectStore(ST), rq = os.getAllKeys(); rq.onsuccess = () => { (rq.result || []).forEach(k => { if (k === 'app' || /^app:/.test(String(k))) os.delete(k); }); }; t.oncomplete = ok; t.onerror = ok; }); } catch (e) {} location.reload(); }; } }
   };
   /* Mo: from the hub, one people list for all courses: add by Gmail, pick which courses each person opens, pause, delete, copy invite.
      Simple/Full, free day and reset are per course, inside each course's ⚙. */
